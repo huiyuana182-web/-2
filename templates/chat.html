@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>带派智能聊天室</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>带派智能聊天室</h2>
+            <div class="user-info">
+                <span>欢迎，{{ nickname }}</span>
+                <button id="logout-btn">退出</button>
+            </div>
+        </div>
+        
+        <div class="chat-main">
+            <div class="users-sidebar">
+                <div class="sidebar-header">
+                    <h3>在线用户</h3>
+                </div>
+                <div class="users-list" id="users-list">
+                    <!-- 在线用户列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-message">
+                    <p>欢迎来到带派智能聊天室！</p>
+                    <p>提示：您可以使用以下命令：</p>
+                    <ul>
+                        <li>@奶小胖 [消息] - 与AI助手对话</li>
+                        <li>@电影 [URL] - 分享电影链接</li>
+                        <li>@用户名 - @其他用户</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <div class="emoji-picker" id="emoji-picker">
+                <button id="emoji-btn">😊</button>
+                <div class="emoji-panel">
+                    <!-- emoji分类标签 -->
+                    <div class="emoji-tabs">
+                        <button class="emoji-tab active" data-category="face">😀</button>
+                        <button class="emoji-tab" data-category="hand">👍</button>
+                        <button class="emoji-tab" data-category="heart">❤️</button>
+                        <button class="emoji-tab" data-category="animal">🐶</button>
+                        <button class="emoji-tab" data-category="food">🍔</button>
+                        <button class="emoji-tab" data-category="activity">⚽</button>
+                        <button class="emoji-tab" data-category="travel">🚗</button>
+                        <button class="emoji-tab" data-category="object">📱</button>
+                        <button class="emoji-tab" data-category="symbol">⭐</button>
+                        <button class="emoji-tab" data-category="flag">🚩</button>
+                    </div>
+                    
+                    <!-- emoji内容区域 -->
+                    <div class="emoji-content">
+                        <!-- 面部表情 -->
+                        <div class="emoji-list" data-category="face">
+                            😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾
+                        </div>
+                        
+                        <!-- 手势 -->
+                        <div class="emoji-list" data-category="hand" style="display:none;">
+                            👋 🤚 🖐 ✋ 🖖 👌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💪 🦾 🦵 🦶 👣 👂 🦻 🧠 🦷 🦴 👀 👁️ 👅 👄 💋 🩸
+                        </div>
+                        
+                        <!-- 心形 -->
+                        <div class="emoji-list" data-category="heart" style="display:none;">
+                            ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💖 💗 💓 💞 💘 💝 💟 💕 🥰 😍 😘 😻
+                        </div>
+                        
+                        <!-- 动物 -->
+                        <div class="emoji-list" data-category="animal" style="display:none;">
+                            🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐽 🸸 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🐚 🐠 🐟 🐡 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦝 🦡 🐀 🐁 🐭 🐹 🐰 🐇 🐿️ 🦨 🦡 🦦 🦥 🦔 🐉 🐲 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋
+                        </div>
+                        
+                        <!-- 食物 -->
+                        <div class="emoji-list" data-category="food" style="display:none;">
+                            🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🧄 🧅 🥔 🍠 🥐 🥖 🧀 🥚 🍳 🧈 🐔 🐓 🍗 🍖 🥩 🥓 🍞 🥐 🥖 🥨 🧀 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🥜 🌰 🍯 🥛 🍼 🍵 ☕ 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧃 🧉 🥤 🥢 🍽️ 🍴 🥄 🍾
+                        </div>
+                        
+                        <!-- 活动 -->
+                        <div class="emoji-list" data-category="activity" style="display:none;">
+                            ⚽ 🎾 🏀 🏐 🏈 ⚾ 🥎 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🪃 🎣 🤿 🛹 🛷 🥌 🎿 ⛸️ 🪂 🏋️ 🤼 🤸 🤺 🤾 🏌️ 🏇 🧘 🤽 🤾 🏌️ 🏄 🤽 🤾 🏊 🤿 🧗
+                        </div>
+                        
+                        <!-- 旅行 -->
+                        <div class="emoji-list" data-category="travel" style="display:none;">
+                            🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🦽 🦼 🛴 🚲 🛵 🏍️ 🛺 🚔 🚍 🚘 🚖 🚨 🚨 🚒 🚑 🚓 🚚 🚛 🚜 🚀 🛸 🛰️ 🛫 🛬 ✈️ 🛩️ 🛰️ 🚁 🛸 🛳️ ⛵ 🚤 🛥️ ⚓ 🚢 ⚓ 🛶 🚣 🚣‍♂️ 🚣‍♀️ 🛳️ ⛵ 🚤
+                        </div>
+                        
+                        <!-- 物体 -->
+                        <div class="emoji-list" data-category="object" style="display:none;">
+                            📱 📲 💻 🖥️ 🖨️ 📠 📞 📟 📠 🔋 🔌 💡 🔦 🚨 🚦 🚥 ⚠️ 📢 📣 📯 🔔 🔕 ⏰ ⏱️ ⏲️ 🕰️ ⏳ ⌛ 📅 📆 📇 📈 📉 📊 📋 📝 📜 📃 📄 📰 🗞️ 📚 📖 📕 📗 📘 📙 📔 📒 📓 📙 📗 📘 📕 📖 📚 📚 📔 📒 📓
+                        </div>
+                        
+                        <!-- 符号 -->
+                        <div class="emoji-list" data-category="symbol" style="display:none;">
+                            ⭐ 🌟 💫 ✨ ⚡ ☄️ 💥 🔥 💧 🌊 🌈 🌪️ 🌫️ 🌨️ 🌧️ 🌦️ 🌤️ ☀️ 🌙 🌚 🌛 🌜 ⛅ ☁️ 🌫️ 🌬️ 💨 🌩️ ⚡ 🌋 🌍 🌎 🌏 🌐 🗺️ 🗾 🗿 🏔️ ⛰️ 🌋 🌄 🌅 🌆 🌇 🌉 🌁 🏙️ 🏘️ 🏚️ 🏗️ 🏭 🏢 🏬 🏣 🏤 🏥 🏦 🏨 🏪 🏫 🏬 🏣 🏤 🏥 🏦 🏨 🏪 🏫 🏩 🏪 🏫
+                        </div>
+                        
+                        <!-- 旗帜 -->
+                        <div class="emoji-list" data-category="flag" style="display:none;">
+                            🚩 🇨🇳 🇺🇸 🇬🇧 🇫🇷 🇩🇪 🇯🇵 🇰🇷 🇮🇹 🇪🇸 🇷🇺 🇨🇦 🇦🇺 🇮🇳 🇧🇷 🇲🇽 🇨🇱 🇨🇴 🇵🇪 🇨🇺 🇭🇰 🇲🇴 🇹🇼
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 快捷命令图标按钮 -->
+            <div class="quick-commands">
+                <button class="quick-command-btn" id="btn-ai" title="@奶小胖">🤖</button>
+                <button class="quick-command-btn" id="btn-weather" title="@天气">☀️</button>
+                <button class="quick-command-btn" id="btn-news" title="@新闻">📰</button>
+                <button class="quick-command-btn" id="btn-music" title="@音乐">🎵</button>
+                <button class="quick-command-btn" id="btn-movie" title="@电影">🎬</button>
+            </div>
+            <div class="input-group">
+                <textarea id="message-input" placeholder="输入消息...（支持@命令和emoji表情）" rows="1"></textarea>
+                <button id="send-btn">发送</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+    <script>
+        $(document).ready(function() {
+            const nickname = '{{ nickname }}';
+            let socket = null;
+            let isConnected = false;
+            let hasJoinedRoom = false;
+            
+            // 连接WebSocket
+            function connectSocket() {
+                // 防止重复连接
+                if (socket !== null || isConnected) {
+                    console.log('Socket already connected or connecting');
+                    return;
+                }
+                
+                // 获取当前页面的协议和主机
+                const protocol = window.location.protocol;
+                const host = window.location.host;
+                const socketUrl = `${protocol}//${host}`;
+                
+                console.log('Creating new socket connection');
+                socket = io(socketUrl);
+                isConnected = true;
+                
+                // 连接成功
+                socket.on('connect', function() {
+                    console.log('WebSocket connected');
+                    // 确保只加入房间一次
+                    if (!hasJoinedRoom) {
+                        console.log('Joining chat room');
+                        socket.emit('join', { nickname: nickname });
+                        hasJoinedRoom = true;
+                    }
+                });
+                
+                // 加入成功
+                socket.on('join_success', function(data) {
+                    updateUsersList(data.users);
+                    // 不添加消息到聊天记录，只更新用户列表
+                });
+                
+                // 用户加入事件监听器已移除，因为后端不再发送此事件
+                
+                // 用户离开
+                socket.on('user_left', function(data) {
+                    console.log('接收到user_left事件:', data);
+                    updateUsersList(data.users);
+                    // 使用服务器提供的消息，如果没有则使用默认消息
+                    const message = data.message || `${data.nickname} 离开了聊天室`;
+                    appendMessage('系统', message, 'system');
+                });
+                
+                // 存储AI回复的临时消息元素，用于流式更新
+                let currentAiMessageElement = null;
+                let currentAiMessageContent = '';
+                
+                // 接收消息
+                socket.on('receive_message', function(data) {
+                    // 特殊处理AI SSE类型消息
+                    if (data.type === 'ai_sse') {
+                        // 创建一个新的AI回复消息元素
+                        const messagesDiv = $('#chat-messages');
+                        const messageClass = 'message ai-message';
+                        
+                        messagesDiv.append(`
+                            <div class="${messageClass} ai-streaming">
+                                <div class="message-header">${data.nickname}</div>
+                                <div class="message-content"></div>
+                            </div>
+                        `);
+                        
+                        // 获取刚创建的消息元素
+                        currentAiMessageElement = messagesDiv.children().last();
+                        currentAiMessageContent = '';
+                        
+                        // 滚动到底部
+                        messagesDiv.scrollTop(messagesDiv.prop('scrollHeight'));
+                        
+                        // 开始SSE连接获取AI回复
+                        connectToAiStream(data.message, data.session_id, nickname);
+                    } else {
+                        // 处理普通消息
+                        appendMessage(data.nickname, data.message, data.type);
+                    }
+                });
+                
+                // 连接到AI SSE流式响应
+                function connectToAiStream(userInput, sessionId, nickname) {
+                    // 构建SSE URL
+                    const url = `/ai_stream?input=${encodeURIComponent(userInput)}&session_id=${encodeURIComponent(sessionId)}&nickname=${encodeURIComponent(nickname)}`;
+                    
+                    // 创建EventSource对象
+                    const eventSource = new EventSource(url);
+                    
+                    // 监听消息事件
+                    eventSource.onmessage = function(event) {
+                        try {
+                            const data = JSON.parse(event.data);
+                            
+                            if (currentAiMessageElement) {
+                                // 只更新内容，不创建新消息
+                                if (data.content) {
+                                    currentAiMessageContent += data.content;
+                                    
+                                    // 获取内容div元素
+                                    const contentDiv = currentAiMessageElement.find('.message-content');
+                                    
+                                    // 设置内容，保留换行
+                                    contentDiv.text(currentAiMessageContent);
+                                    contentDiv.html(contentDiv.html().replace(/\n/g, '<br>'));
+                                    
+                                    // 自动滚动到底部
+                                    $('#chat-messages').scrollTop($('#chat-messages').prop('scrollHeight'));
+                                }
+                            }
+                            
+                            // 如果完成，关闭连接并移除streaming状态
+                            if (data.done) {
+                                eventSource.close();
+                                if (currentAiMessageElement) {
+                                    currentAiMessageElement.removeClass('ai-streaming');
+                                }
+                            }
+                        } catch (error) {
+                            console.error('解析SSE响应失败:', error);
+                            eventSource.close();
+                            
+                            if (currentAiMessageElement) {
+                                const contentDiv = currentAiMessageElement.find('.message-content');
+                                contentDiv.text('连接AI服务失败，请稍后重试');
+                                currentAiMessageElement.removeClass('ai-streaming');
+                            }
+                        }
+                    };
+                    
+                    // 监听错误事件
+                    eventSource.onerror = function(error) {
+                        console.error('SSE连接错误:', error);
+                        eventSource.close();
+                        
+                        if (currentAiMessageElement) {
+                            const contentDiv = currentAiMessageElement.find('.message-content');
+                            contentDiv.text('连接AI服务失败，请稍后重试');
+                            currentAiMessageElement.removeClass('ai-streaming');
+                        }
+                    };
+                }
+                
+                // 断开连接
+                socket.on('disconnect', function() {
+                    console.log('WebSocket disconnected');
+                    appendMessage('系统', '连接已断开，请刷新页面重试', 'system');
+                });
+            }
+            
+            // 更新在线用户列表
+            function updateUsersList(users) {
+                const usersList = $('#users-list');
+                usersList.empty();
+                users.forEach(user => {
+                    const isCurrentUser = user === nickname;
+                    usersList.append(`
+                        <div class="user-item ${isCurrentUser ? 'current-user' : ''}">
+                            <span class="user-status"></span>
+                            <span class="user-name">${user}${isCurrentUser ? ' (我)' : ''}</span>
+                        </div>
+                    `);
+                });
+            }
+            
+            // 添加消息到聊天区域
+            function appendMessage(sender, message, type) {
+                console.log('添加消息:', {sender, message, type});
+                const messagesDiv = $('#chat-messages');
+                let messageClass = 'message';
+                
+                if (type === 'system') {
+                    messageClass = 'message system-message';
+                } else if (type === 'ai_response') {
+                    messageClass = 'message ai-message';
+                } else if (type === 'movie_link') {
+                    messageClass = 'message movie-message';
+                } else if (type === 'mention') {
+                    messageClass = 'message mention-message';
+                } else if (type === 'weather') {
+                    messageClass = 'message weather-message';
+                    // 处理天气消息，根据天气状况更新背景
+                    updateBackgroundByWeather(message);
+                } else if (type === 'news') {
+                    messageClass = 'message news-message';
+                } else if (sender === nickname) {
+                    messageClass = 'message my-message';
+                }
+                
+                // 为系统消息添加特殊样式和明确显示
+                if (type === 'system') {
+                    messagesDiv.append(`
+                        <div class="${messageClass}">
+                            <div class="message-content">${message}</div>
+                        </div>
+                    `);
+                } else {
+                    messagesDiv.append(`
+                        <div class="${messageClass}">
+                            <div class="message-header">${sender}</div>
+                            <div class="message-content"></div>
+                        </div>
+                    `);
+                    
+                    // 使用html()方法以支持iframe等HTML内容
+                    const lastMessage = messagesDiv.children().last().find('.message-content');
+                    lastMessage.html(message);
+                }
+                
+                // 滚动到底部
+                messagesDiv.scrollTop(messagesDiv.prop('scrollHeight'));
+            }
+            
+            // 根据天气状况更新聊天背景
+            function updateBackgroundByWeather(weatherMessage) {
+                const chatMessages = $('#chat-messages');
+                const chatContainer = $('.chat-container');
+                
+                // 移除所有天气背景类
+                chatMessages.removeClass('bg-sunny bg-cloudy bg-rainy bg-snowy bg-stormy bg-foggy bg-night');
+                chatContainer.removeClass('bg-sunny bg-cloudy bg-rainy bg-snowy bg-stormy bg-foggy bg-night');
+                
+                // 解析天气状况
+                let weatherCondition = '';
+                const weatherText = weatherMessage.toLowerCase();
+                
+                // 根据天气文本判断天气类型
+                if (weatherText.includes('晴')) {
+                    weatherCondition = 'sunny';
+                } else if (weatherText.includes('雨')) {
+                    weatherCondition = 'rainy';
+                } else if (weatherText.includes('雪')) {
+                    weatherCondition = 'snowy';
+                } else if (weatherText.includes('阴') || weatherText.includes('多云')) {
+                    weatherCondition = 'cloudy';
+                } else if (weatherText.includes('雾') || weatherText.includes('霾')) {
+                    weatherCondition = 'foggy';
+                } else if (weatherText.includes('雷') || weatherText.includes('暴')) {
+                    weatherCondition = 'stormy';
+                } else if (weatherText.includes('夜')) {
+                    weatherCondition = 'night';
+                }
+                
+                // 添加对应的天气背景类
+                if (weatherCondition) {
+                    chatMessages.addClass(`bg-${weatherCondition}`);
+                    chatContainer.addClass(`bg-${weatherCondition}`);
+                    
+                    // 保存当前天气状态到localStorage，页面刷新时保持
+                    localStorage.setItem('currentWeatherCondition', weatherCondition);
+                }
+            }
+            
+            // 页面加载时，默认不显示天气背景，保持白色背景
+            $(document).ready(function() {
+                // 默认清除所有天气背景类，确保显示白色背景
+                $('#chat-messages').removeClass('bg-sunny bg-cloudy bg-rainy bg-snowy bg-stormy bg-foggy bg-night');
+                $('.chat-container').removeClass('bg-sunny bg-cloudy bg-rainy bg-snowy bg-stormy bg-foggy bg-night');
+                
+                // 清除localStorage中的天气状态，确保新会话从白色背景开始
+                localStorage.removeItem('currentWeatherCondition');
+            });
+            
+            // 发送消息
+            function sendMessage() {
+                const messageInput = $('#message-input');
+                const message = messageInput.val().trim();
+                
+                if (message && socket) {
+                    socket.emit('send_message', { nickname: nickname, message: message });
+                    messageInput.val('');
+                }
+            }
+            
+            // 退出聊天室
+            function logout() {
+                if (socket) {
+                    socket.emit('leave', { nickname: nickname });
+                    socket.disconnect();
+                }
+                window.location.href = '/';
+            }
+            
+            // 使用事件委托处理emoji点击事件，确保动态创建的emoji也能正常工作
+            $('.emoji-content').on('click', '.emoji-list span', function(e) {
+                e.stopPropagation(); // 防止关闭emoji面板
+                
+                const emoji = $(this).text();
+                const messageInput = $('#message-input');
+                
+                // 获取当前光标位置
+                const start = messageInput.prop('selectionStart');
+                const end = messageInput.prop('selectionEnd');
+                const text = messageInput.val();
+                
+                // 在光标位置插入emoji
+                messageInput.val(text.substring(0, start) + emoji + text.substring(end));
+                
+                // 重新聚焦并设置光标位置
+                messageInput.focus();
+                const newCursorPos = start + emoji.length;
+                messageInput.prop('selectionStart', newCursorPos);
+                messageInput.prop('selectionEnd', newCursorPos);
+                
+                // 自动调整输入框高度
+                adjustTextareaHeight();
+            });
+            
+            // 初始化emoji列表函数
+            function initEmojiPanels() {
+                $('.emoji-list').each(function() {
+                    const emojiList = $(this);
+                    const emojis = emojiList.text().trim().split(' ');
+                    emojiList.empty();
+                    emojis.forEach(emoji => {
+                        emojiList.append(`<span>${emoji}</span>`);
+                    });
+                });
+            }
+            
+            // 初始化emoji列表
+            initEmojiPanels();
+            
+            // 切换emoji选择器显示并添加位置调整逻辑
+            $('#emoji-btn').on('click', function(e) {
+                e.stopPropagation();
+                const emojiPanel = $('.emoji-panel');
+                
+                // 切换显示/隐藏状态
+                emojiPanel.toggle();
+                
+                // 切换按钮的active状态
+                $(this).toggleClass('active', emojiPanel.is(':visible'));
+                
+                // 如果面板显示，则调整位置以确保不会溢出屏幕
+                if (emojiPanel.is(':visible')) {
+                    adjustEmojiPanelPosition();
+                }
+            });
+            
+            // 调整emoji面板位置，确保不会溢出屏幕
+            function adjustEmojiPanelPosition() {
+                const emojiPanel = $('.emoji-panel');
+                const emojiBtn = $('#emoji-btn');
+                const btnOffset = emojiBtn.offset();
+                const btnWidth = emojiBtn.outerWidth();
+                const btnHeight = emojiBtn.outerHeight();
+                const panelWidth = emojiPanel.outerWidth();
+                const panelHeight = emojiPanel.outerHeight();
+                const viewportWidth = $(window).width();
+                const viewportHeight = $(window).height();
+                const viewportTop = $(window).scrollTop();
+                const viewportLeft = $(window).scrollLeft();
+                
+                // 重置所有位置样式
+                emojiPanel.css({
+                    'left': '',
+                    'top': '',
+                    'right': '',
+                    'bottom': ''
+                });
+                
+                // 计算默认位置（按钮上方）
+                let left = btnOffset.left;
+                let top = btnOffset.top - panelHeight - 10;
+                
+                // 智能判断是显示在按钮上方还是下方
+                const spaceAbove = btnOffset.top - viewportTop;
+                const spaceBelow = viewportHeight - (btnOffset.top + btnHeight - viewportTop);
+                
+                // 如果上方空间不足但下方空间足够，则显示在下方
+                if (spaceAbove < panelHeight + 20 && spaceBelow > panelHeight + 20) {
+                    top = btnOffset.top + btnHeight + 10;
+                    emojiPanel.css('transform-origin', 'bottom left');
+                    emojiPanel.css('box-shadow', '0 6px 20px rgba(0, 0, 0, 0.15)');
+                } else {
+                    // 显示在上方
+                    emojiPanel.css('transform-origin', 'top left');
+                    emojiPanel.css('box-shadow', '0 -6px 20px rgba(0, 0, 0, 0.15)');
+                }
+                
+                // 水平位置调整，确保不会溢出屏幕左侧
+                if (left < viewportLeft) {
+                    left = viewportLeft + 10;
+                }
+                
+                // 确保不会溢出屏幕右侧
+                if (left + panelWidth > viewportLeft + viewportWidth) {
+                    left = viewportLeft + viewportWidth - panelWidth - 10;
+                }
+                
+                // 垂直位置调整，确保不会溢出屏幕顶部
+                if (top < viewportTop) {
+                    top = viewportTop + 10;
+                }
+                
+                // 确保不会溢出屏幕底部
+                if (top + panelHeight > viewportTop + viewportHeight) {
+                    top = viewportTop + viewportHeight - panelHeight - 10;
+                }
+                
+                // 设置最终位置
+                emojiPanel.css({
+                    'left': left + 'px',
+                    'top': top + 'px'
+                });
+            }
+            
+            // 窗口大小改变时重新调整表情面板位置
+            $(window).on('resize', function() {
+                if ($('.emoji-panel').is(':visible')) {
+                    adjustEmojiPanelPosition();
+                }
+            });
+            
+            // emoji分类切换
+            $('.emoji-tab').on('click', function() {
+                const category = $(this).data('category');
+                
+                // 更新选中状态
+                $('.emoji-tab').removeClass('active');
+                $(this).addClass('active');
+                
+                // 切换emoji列表显示
+                $('.emoji-list').hide();
+                $(`.emoji-list[data-category="${category}"]`).show();
+            });
+            
+            // 点击其他地方关闭emoji选择器
+            $(document).on('click', function(event) {
+                if (!$(event.target).closest('#emoji-picker').length) {
+                    $('.emoji-panel').hide();
+                    $('#emoji-btn').removeClass('active');
+                }
+            });
+            
+            // 为emoji列表添加键盘导航支持
+            $('.emoji-content').on('keydown', '.emoji-list span', function(e) {
+                const currentEmoji = $(this);
+                const allEmojis = $('.emoji-list:visible span');
+                const currentIndex = allEmojis.index(currentEmoji);
+                let nextIndex = currentIndex;
+                
+                // 处理箭头键导航
+                if (e.key === 'ArrowRight') {
+                    nextIndex = (currentIndex + 1) % allEmojis.length;
+                } else if (e.key === 'ArrowLeft') {
+                    nextIndex = (currentIndex - 1 + allEmojis.length) % allEmojis.length;
+                } else if (e.key === 'ArrowDown') {
+                    // 获取当前行的emoji数量（列数）
+                    const columns = $('.emoji-list:visible').css('grid-template-columns').split(' ').length;
+                    nextIndex = Math.min(currentIndex + columns, allEmojis.length - 1);
+                } else if (e.key === 'ArrowUp') {
+                    // 获取当前行的emoji数量（列数）
+                    const columns = $('.emoji-list:visible').css('grid-template-columns').split(' ').length;
+                    nextIndex = Math.max(currentIndex - columns, 0);
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    // 按下Enter或Space时选择emoji
+                    e.preventDefault();
+                    currentEmoji.click();
+                    return;
+                }
+                
+                // 如果索引变化了，聚焦到新的emoji
+                if (nextIndex !== currentIndex) {
+                    e.preventDefault();
+                    allEmojis.eq(nextIndex).focus();
+                }
+            });
+            
+            // 发送按钮点击事件
+            $('#send-btn').on('click', sendMessage);
+            
+            // 回车发送消息（Ctrl+Enter换行）
+            $('#message-input').on('keydown', function(e) {
+                if (e.which === 13 && !e.ctrlKey && !e.shiftKey) {  // Enter键
+                    e.preventDefault();
+                    sendMessage();
+                } else if (e.which === 13 && (e.ctrlKey || e.shiftKey)) {
+                    // Ctrl+Enter或Shift+Enter换行，让浏览器默认处理
+                    setTimeout(adjustTextareaHeight, 0);
+                }
+            });
+            
+            // 输入时自动调整textarea高度
+            $('#message-input').on('input', adjustTextareaHeight);
+            
+            // 自动调整textarea高度函数
+            function adjustTextareaHeight() {
+                const textarea = $('#message-input');
+                textarea.css('height', 'auto');
+                const scrollHeight = textarea.prop('scrollHeight');
+                // 限制最大高度
+                const maxHeight = 120;
+                textarea.css('height', Math.min(scrollHeight, maxHeight) + 'px');
+            }
+            
+            // 退出按钮点击事件
+            $('#logout-btn').on('click', logout);
+            
+            // 页面关闭前断开连接
+            window.addEventListener('beforeunload', function() {
+                if (socket) {
+                    socket.emit('leave', { nickname: nickname });
+                    socket.disconnect();
+                }
+            });
+            
+            // 快捷命令按钮事件监听
+            $('#btn-ai').on('click', function() {
+                insertAtCursor('@奶小胖 ');
+            });
+            
+            $('#btn-weather').on('click', function() {
+                insertAtCursor('@天气 ');
+            });
+            
+            $('#btn-news').on('click', function() {
+                insertAtCursor('@新闻 ');
+            });
+            
+            $('#btn-music').on('click', function() {
+                insertAtCursor('@音乐 ');
+            });
+            
+            $('#btn-movie').on('click', function() {
+                insertAtCursor('@电影 ');
+            });
+            
+            // 在光标位置插入文本的辅助函数
+            function insertAtCursor(text) {
+                const textarea = $('#message-input')[0];
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const currentText = textarea.value;
+                
+                // 在光标位置插入文本
+                textarea.value = currentText.substring(0, start) + text + currentText.substring(end);
+                
+                // 设置新的光标位置
+                const newCursorPos = start + text.length;
+                textarea.selectionStart = newCursorPos;
+                textarea.selectionEnd = newCursorPos;
+                
+                // 聚焦输入框
+                textarea.focus();
+                
+                // 自动调整输入框高度
+                adjustTextareaHeight();
+            }
+            
+            // 初始化连接
+            connectSocket();
+        });
+    </script>
+</body>
+</html>
