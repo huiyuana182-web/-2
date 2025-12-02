@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>带派智能聊天室 - 登录/注册</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .auth-tab.active {
+            background: #fff;
+            font-weight: bold;
+        }
+        .form-panel {
+            display: none;
+        }
+        .form-panel.active {
+            display: block;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .login-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>带派智能聊天室</h1>
+            
+            <!-- 登录/注册标签切换 -->
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-panel="login">登录</div>
+                <div class="auth-tab" data-panel="register">注册</div>
+            </div>
+            
+            <!-- 登录表单 -->
+            <div id="login-panel" class="form-panel active">
+                <div class="form-group">
+                    <label for="login-username">用户名</label>
+                    <input type="text" id="login-username" placeholder="请输入用户名" required>
+                    <small id="login-username-error" class="error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码" required>
+                    <small id="login-password-error" class="error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="login-server">服务器地址</label>
+                    <select id="login-server" required>
+                        <option value="">请选择服务器</option>
+                    </select>
+                </div>
+                <button id="login-btn" class="login-btn">登录</button>
+            </div>
+            
+            <!-- 注册表单 -->
+            <div id="register-panel" class="form-panel">
+                <div class="form-group">
+                    <label for="register-username">用户名</label>
+                    <input type="text" id="register-username" placeholder="请设置用户名" required>
+                    <small id="register-username-error" class="error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">密码</label>
+                    <input type="password" id="register-password" placeholder="请设置密码（至少6位）" required>
+                    <small id="register-password-error" class="error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">确认密码</label>
+                    <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
+                    <small id="register-confirm-error" class="error"></small>
+                </div>
+                <button id="register-btn" class="login-btn">注册</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // 加载服务器列表
+            $.get('/get_servers', function(data) {
+                const serverSelect = $('#login-server');
+                data.forEach(server => {
+                    serverSelect.append(`<option value="${server}">${server}</option>`);
+                });
+            });
+            
+            // 标签切换功能
+            $('.auth-tab').on('click', function() {
+                // 隐藏所有面板，移除所有标签的active类
+                $('.form-panel').removeClass('active');
+                $('.auth-tab').removeClass('active');
+                
+                // 显示当前面板，添加active类
+                const panelId = $(this).attr('data-panel') + '-panel';
+                $('#' + panelId).addClass('active');
+                $(this).addClass('active');
+                
+                // 清除错误提示
+                $('.error').text('');
+            });
+            
+            // 注册用户名验证
+            $('#register-username').on('blur', function() {
+                const username = $(this).val().trim();
+                if (username) {
+                    $.get(`/check_username?username=${encodeURIComponent(username)}`, function(data) {
+                        const errorElement = $('#register-username-error');
+                        if (!data.valid) {
+                            errorElement.text('该用户名已被使用，请更换其他用户名');
+                        } else {
+                            errorElement.text('');
+                        }
+                    });
+                }
+            });
+            
+            // 注册按钮点击事件
+            $('#register-btn').on('click', function() {
+                // 清除错误提示
+                $('.error').text('');
+                
+                const username = $('#register-username').val().trim();
+                const password = $('#register-password').val();
+                const confirmPassword = $('#register-confirm-password').val();
+                
+                // 基本验证
+                if (!username) {
+                    $('#register-username-error').text('请输入用户名');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    $('#register-password-error').text('密码长度至少为6位');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    $('#register-confirm-error').text('两次输入的密码不一致');
+                    return;
+                }
+                
+                // 提交注册
+                $.ajax({
+                    url: '/register',
+                    type: 'POST',
+                    data: {
+                        username: username,
+                        password: password
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            alert('注册成功，请登录');
+                            // 切换到登录面板
+                            $('.auth-tab[data-panel="login"]').click();
+                            $('#login-username').val(username);
+                        } else {
+                            $('#register-username-error').text(response.message || '注册失败');
+                        }
+                    },
+                    error: function() {
+                        alert('注册失败，请稍后重试');
+                    }
+                });
+            });
+            
+            // 登录按钮点击事件
+            $('#login-btn').on('click', function() {
+                // 清除错误提示
+                $('.error').text('');
+                
+                const username = $('#login-username').val().trim();
+                const password = $('#login-password').val();
+                const server = $('#login-server').val();
+                
+                // 基本验证
+                if (!username) {
+                    $('#login-username-error').text('请输入用户名');
+                    return;
+                }
+                
+                if (!password) {
+                    $('#login-password-error').text('请输入密码');
+                    return;
+                }
+                
+                if (!server) {
+                    alert('请选择服务器');
+                    return;
+                }
+                
+                // 提交登录
+                $.ajax({
+                    url: '/login',
+                    type: 'POST',
+                    data: {
+                        username: username,
+                        password: password,
+                        server: server
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            // 跳转到聊天页面
+                            window.location.href = `/chat?username=${encodeURIComponent(username)}&server=${encodeURIComponent(server)}`;
+                        } else {
+                            alert(response.message || '登录失败');
+                        }
+                    },
+                    error: function() {
+                        alert('登录失败，请稍后重试');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
